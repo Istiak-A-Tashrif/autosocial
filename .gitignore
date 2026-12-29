@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+
+# output of the tools
+work/
+assets/
+renders/*
+final/*
+!renders/.gitkeep
+!final/.gitkeep
+tools/threejs-render/film/
+tools/threejs-render/frames/
+
+# installs and caches
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# computer, editor and agent state
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/settings.local.json
+*.log

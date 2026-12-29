@@ -1,0 +1,13 @@
+{
+  "name": "threejs-render",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic headless Three.js frame capture to MP4. It draws the story videos.",
+  "scripts": {
+    "selftest": "node render.mjs --page selftest.html --frames 240 --fps 30 --out \"../../renders/%DATE%/three-selftest - master.mp4\""
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

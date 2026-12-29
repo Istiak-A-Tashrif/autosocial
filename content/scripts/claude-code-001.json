@@ -1,0 +1,418 @@
+{
+ "about": "The true origin of Claude Code, for people who use AI tools. Draft.",
+ "label": "story master",
+ "voice": "am_michael",
+ "sources": [
+  "https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built",
+  "https://code.claude.com/docs/en/how-claude-code-works",
+  "https://code.claude.com/docs/en/permission-modes",
+  "https://code.claude.com/docs/en/checkpointing"
+ ],
+ "shots": [
+  {
+   "object": "terminal",
+   "pose": "left",
+   "data": {
+    "title": "the first prototype",
+    "lines": [
+     "> what song is this?",
+     "♪ Reading the music app…",
+     "♪ Now I know the song."
+    ]
+   },
+   "lines": [
+    "Claude Code began as a tool that *named songs."
+   ]
+  },
+  {
+   "object": "word",
+   "change": "shatter",
+   "data": {
+    "text": "PROTOTYPE 2024",
+    "accent": "gold"
+   },
+   "lines": [
+    {
+     "text": "Boris Cherny built it at Anthropic in *2024.",
+     "say": "Boris Churny built it at Anthropic in twenty twenty four."
+    }
+   ],
+   "pose": "open"
+  },
+  {
+   "object": "checklist",
+   "change": "rise",
+   "data": {
+    "title": "What it could do",
+    "accent": "gold",
+    "items": [
+     {
+      "text": "Name the song",
+      "on": "name"
+     },
+     {
+      "text": "Change the song",
+      "on": "change"
+     }
+    ]
+   },
+   "lines": [
+    "It could name the song, and *change it."
+   ],
+   "pose": "up"
+  },
+  {
+   "object": "word",
+   "change": "flip",
+   "data": {
+    "text": "NEW POWERS",
+    "accent": "orange"
+   },
+   "lines": [
+    "Then he gave it *new powers."
+   ],
+   "pose": "five"
+  },
+  {
+   "object": "map",
+   "change": "stream",
+   "data": {
+    "center": "Claude",
+    "accent": "orange",
+    "nodes": [
+     {
+      "text": "Read files",
+      "on": "read"
+     },
+     {
+      "text": "Write files",
+      "on": "write"
+     },
+     {
+      "text": "Run commands",
+      "on": "run"
+     }
+    ]
+   },
+   "lines": [
+    "It could read files, write files, and run *commands."
+   ],
+   "pose": "left",
+   "streak": "#ee7d32"
+  },
+  {
+   "object": "cards",
+   "change": "rise",
+   "data": {
+    "accent": "orange",
+    "items": [
+     "README.md",
+     "app.ts",
+     "test.ts",
+     "notes.txt"
+    ]
+   },
+   "lines": [
+    "Claude started to *explore his files."
+   ],
+   "pose": "visor"
+  },
+  {
+   "object": "quote",
+   "change": "flip",
+   "data": {
+    "text": "mindblowing",
+    "source": "Boris Cherny, The Pragmatic Engineer"
+   },
+   "lines": [
+    "He called it *mindblowing."
+   ],
+   "pose": "temple"
+  },
+  {
+   "object": "map",
+   "change": "rise",
+   "data": {
+    "center": "The tool",
+    "accent": "orange",
+    "nodes": [
+     "Engineer",
+     "Engineer",
+     "Engineer",
+     "Engineer",
+     "Engineer"
+    ]
+   },
+   "lines": [
+    "So the team shared it inside the company."
+   ],
+   "pose": "open"
+  },
+  {
+   "object": "grid",
+   "change": "stream",
+   "data": {
+    "total": 100,
+    "done": 20,
+    "label": "about 20 in each 100 engineers, day 1",
+    "accent": "blue"
+   },
+   "lines": [
+    {
+     "text": "Day one: about *20% of the engineers used it.",
+     "say": "Day one: about twenty percent of the engineers used it."
+    }
+   ],
+   "pose": "up",
+   "streak": "#2f8fe0"
+  },
+  {
+   "object": "versus",
+   "change": "flip",
+   "data": {
+    "accent": "blue",
+    "left": {
+     "name": "Day 1",
+     "value": 20,
+     "label": "20%"
+    },
+    "right": {
+     "name": "Day 5",
+     "value": 50,
+     "label": "50%",
+     "accent": "orange",
+     "on": "five"
+    }
+   },
+   "lines": [
+    {
+     "text": "Day five: *half of them.",
+     "pose": "visor"
+    }
+   ],
+   "pose": "visor"
+  },
+  {
+   "object": "word",
+   "change": "rise",
+   "data": {
+    "text": "SHARE IT?",
+    "accent": "orange"
+   },
+   "lines": [
+    "Then came a debate: release it, or *keep it inside?"
+   ],
+   "pose": "shrug"
+  },
+  {
+   "object": "number",
+   "change": "flip",
+   "data": {
+    "value": 90,
+    "suffix": "%",
+    "label": "of its code, says the team (2025)",
+    "accent": "orange",
+    "on": "90%"
+   },
+   "lines": [
+    "They released it.",
+    {
+     "text": "And the team says it wrote about *90% of its own code.",
+     "say": "And the team says it wrote about ninety percent of its own code."
+    }
+   ],
+   "pose": "upR"
+  },
+  {
+   "object": "word",
+   "change": "rise",
+   "data": {
+    "text": "3 STEPS",
+    "accent": "blue"
+   },
+   "lines": [
+    "How does it work? It repeats *three steps."
+   ],
+   "pose": "three"
+  },
+  {
+   "object": "checklist",
+   "change": "stream",
+   "data": {
+    "title": "The loop",
+    "accent": "blue",
+    "items": [
+     {
+      "text": "Find context",
+      "on": "context"
+     },
+     {
+      "text": "Take action",
+      "on": "action"
+     },
+     {
+      "text": "Check the result",
+      "on": "check"
+     }
+    ]
+   },
+   "lines": [
+    "Find context, take action, and check the *result."
+   ],
+   "pose": "five",
+   "streak": "#2f8fe0"
+  },
+  {
+   "object": "code",
+   "change": "flip",
+   "data": {
+    "title": "login.test.ts",
+    "lines": [
+     "test('login works', () => {",
+     "  const user = login('sam');",
+     "  expect(user.ok).toBe(true);",
+     "});"
+    ],
+    "marks": [
+     {
+      "line": 3,
+      "text": "Fails",
+      "on": "fix"
+     }
+    ]
+   },
+   "lines": [
+    "Ask it to fix a *failing test."
+   ],
+   "pose": "type"
+  },
+  {
+   "object": "terminal",
+   "change": "rise",
+   "data": {
+    "title": "claude",
+    "lines": [
+     "> fix the failing tests",
+     {
+      "text": "● Run the tests",
+      "on": "runs"
+     },
+     {
+      "text": "● Read the error",
+      "on": "reads"
+     },
+     {
+      "text": "● Edit the file",
+      "on": "edits"
+     },
+     {
+      "text": "✓ Run the tests again",
+      "on": "and"
+     }
+    ],
+    "accent": "green"
+   },
+   "lines": [
+    "It runs the test, reads the error, edits the file, and runs it *again."
+   ],
+   "pose": "think"
+  },
+  {
+   "object": "cards",
+   "change": "shatter",
+   "data": {
+    "accent": "red",
+    "items": [
+     {
+      "text": "app.ts",
+      "note": "changed"
+     },
+     {
+      "text": "login.ts",
+      "note": "changed"
+     },
+     {
+      "text": "test.ts",
+      "note": "changed"
+     }
+    ]
+   },
+   "lines": [
+    "But it can change your *real files."
+   ],
+   "pose": "stop"
+  },
+  {
+   "object": "chat",
+   "change": "rise",
+   "data": {
+    "title": "Manual mode",
+    "accent": "orange",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Can I edit this file?"
+     },
+     {
+      "from": "me",
+      "text": "Yes.",
+      "on": "asks"
+     }
+    ]
+   },
+   "lines": [
+    "So in manual mode, it *asks you first."
+   ],
+   "pose": "upR"
+  },
+  {
+   "object": "browser",
+   "change": "flip",
+   "data": {
+    "url": "/rewind",
+    "heading": "Go back to a point",
+    "accent": "orange",
+    "rows": [
+     "Restore code and conversation",
+     "Restore conversation",
+     "Restore code"
+    ]
+   },
+   "lines": [
+    "Is an edit wrong? The rewind command can take it *back."
+   ],
+   "pose": "think"
+  },
+  {
+   "object": "word",
+   "change": "stream",
+   "data": {
+    "text": "START SMALL",
+    "accent": "gold"
+   },
+   "lines": [
+    "The lesson: start with a *small tool."
+   ],
+   "pose": "peace",
+   "streak": "#f2c14e"
+  },
+  {
+   "object": "map",
+   "change": "flip",
+   "data": {
+    "center": "Small tool",
+    "accent": "gold",
+    "nodes": [
+     "One new power"
+    ]
+   },
+   "lines": [
+    {
+     "text": "Then give it *one new power.",
+     "pose": "thumb"
+    }
+   ],
+   "pose": "thumb"
+  }
+ ]
+}

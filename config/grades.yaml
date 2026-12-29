@@ -1,0 +1,18 @@
+# GRADE: how much a video moves. tools/grade.py measures it.
+# A grade is not a quality rank. It is a band for motion_energy.
+# motion_energy = mean pixel difference between frames 0.25 s apart, on a 64x64 grey copy of the video.
+# A and C can measure the same. The frame decides: A fills the screen, C plays inside a tool frame.
+version: 1
+grades:
+  - id: A
+    label: Kinetic explainer
+    measured_bands:
+      motion_energy: {min: 10.0, max: 20.0}
+  - id: B
+    label: Board
+    measured_bands:
+      motion_energy: {min: 0.3, max: 3.5}
+  - id: C
+    label: Nested build
+    measured_bands:
+      motion_energy: {min: 8.0, max: 20.0}
