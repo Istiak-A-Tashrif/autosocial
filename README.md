@@ -47,3 +47,8 @@ The script form is in [SKILL.md](.agents/skills/make-video/SKILL.md).
 | Measure how much the video moves | `tools/grade.py`, `config/grades.yaml` |
 
 Git does not hold the videos. Make a backup of each video that you want to keep.
+
+## Licence
+
+The code in this repo has the [MIT licence](LICENSE). The packages, the voice models and the fonts that you
+install have their own licences.
