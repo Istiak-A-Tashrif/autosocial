@@ -53,7 +53,7 @@ objects.title = (el, d, start) => {
 // A page of facts. title, note, rows: [{name, value, on}]
 objects.table = (el, d, start) => {
   el.innerHTML = `${tag(d)}<div class="card" style="overflow:hidden"><div style="padding:36px 44px;background:#ffffff0d;font-weight:700;font-size:76px">${esc(d.title)}<div style="font:500 34px Mono;color:var(--muted);margin-top:6px">${esc(d.note)}</div></div>
-    ${d.rows.map((r) => `<div class="row" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:38px 44px;border-top:3px solid var(--line);font-size:50px;font-weight:500"><b style="position:absolute;inset:0;background:var(--a);opacity:0"></b><span>${esc(r.name)}</span><span class="v" style="font:600 50px Mono;color:var(--a)">${esc(r.value)}</span></div>`).join('')}</div>`;
+    ${d.rows.map((r) => `<div class="row" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:38px 44px;border-top:3px solid var(--line);font-size:50px;font-weight:500"><b style="position:absolute;inset:0;background:var(--a);opacity:0"></b><span>${esc(r.name)}</span><span class="v" style="font:600 50px Mono;color:var(--${r.accent ?? 'a'})">${esc(r.value)}</span></div>`).join('')}</div>`;
   const rows = [...el.querySelectorAll('.row')];
   return (t) => rows.forEach((r, i) => {
     const at = when(d.rows[i], start, i + 1), k = soft((t - at) / 0.35);

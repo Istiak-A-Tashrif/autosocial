@@ -30,7 +30,7 @@ def check_story(path: Path) -> list[str]:
     if script.get("layout") not in (None, "story", "board"):
         return [f"{path.name}: layout {script['layout']!r} is not known"]
     own = THREE / "scenes" / f"{path.stem}.js"
-    code = (THREE / "scenes" / ("board.js" if board else "objects.js")).read_text(encoding="utf-8") + (own.read_text(encoding="utf-8") if own.exists() and not board else "")
+    code = "".join((THREE / "scenes" / x).read_text(encoding="utf-8") for x in (("board.js", "board3d.js") if board else ("objects.js",))) + (own.read_text(encoding="utf-8") if own.exists() and not board else "")
     objects = set(re.findall(r"^objects\.(\w+) =", code, re.M))
     poses = set(re.findall(r"^  (\w+): *\[\[", (THREE / "copy.html").read_text(encoding="utf-8"), re.M)) | {None}
     fails, said = [], []

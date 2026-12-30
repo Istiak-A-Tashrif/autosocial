@@ -31,7 +31,7 @@ def sheet(folder, notes, out):
     for i, (head, words) in enumerate(notes):
         x, y = i % 6 * wide + 12, i // 6 * (high + below) + high + 10
         draw.text((x, y), head, font=font, fill="#00ff66")
-        draw.multiline_text((x, y + 30), "\n".join(textwrap.wrap(words, 30)[:4]), font=font, fill="#f3f6fa", spacing=6)
+        draw.multiline_text((x, y + 30), "\n".join(textwrap.wrap(words, 30)[:5]), font=font, fill="#f3f6fa", spacing=6)
         with Image.open(folder / f"frame_{i:04}.png") as frame:
             page.paste(frame.convert("RGB").resize((wide, high)), (i % 6 * wide, i // 6 * (high + below)))
     page.save(out)
