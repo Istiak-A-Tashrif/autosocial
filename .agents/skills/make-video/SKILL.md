@@ -7,8 +7,12 @@ description: Make a short vertical video from one prompt, with spoken words at t
 
 Read `AGENTS.md` first. Its rules apply. Write all text in Simplified Technical English.
 
-The result is a vertical video, 1080x1920, in the story layout: the words at the top, one 3D object
-in the center, and a presenter at the bottom. You write one script file.
+The result is a vertical video, 1080x1920. You write one script file. There are two layouts:
+
+- `story`: the words at the top, one 3D object in the center, and a presenter at the bottom. It moves a lot.
+- `board`: flat motion graphics on a dark board, and the words at the bottom. It is calm. Use it for numbers, lists,
+  business stories and Substack posts. Put `"layout": "board"` in the script.
+
 The tools make the voice, the times, the pictures and the music on this computer. The video has drawings, not real footage. Tell the user before you start.
 
 ## 0. Set up (one time on each computer)
@@ -37,6 +41,15 @@ If Chrome is not in its usual place, put its path in `CHROME_PATH`.
 
 Get the subject from the prompt. If there is none, ask one question.
 
+For a Substack post, list the posts and read one:
+
+```
+.venv/bin/python tools/substack.py https://<publication>
+.venv/bin/python tools/substack.py https://<publication>/p/<post>
+```
+
+Use only a free post. The post gives the idea. Do not copy its words. Name the publication when you use its opinion.
+
 This skill makes a draft. Do not upload, schedule or post it. Do not add a call to action. Tell the user that it is a draft.
 
 ## 2. Get the facts
@@ -44,6 +57,7 @@ This skill makes a draft. Do not upload, schedule or post it. Do not add a call 
 Find the facts before you write. Write each fact and its source in `research/<subject>-facts.md`.
 Use the first source: the official page, the paper or the code. Do not use a fact with no source.
 Do not copy the words of a different video.
+Check each fact of a newsletter at its first source. If there is no first source, do not use it, or say whose opinion it is.
 
 ## 3. Write the script
 
@@ -84,7 +98,7 @@ Do not write times. The tool measures them from the voice.
 - A line can be text, or `{"text": "102 of 104", "say": "one hundred and two of one hundred and four", "pose": "up"}`.
 - Use `say` for a number, a short form or a name that the voice can say incorrectly.
 
-### Objects
+### Objects of the story layout
 
 | object | data | use it for |
 |---|---|---|
@@ -116,6 +130,28 @@ If no object fits, write one in `tools/threejs-render/scenes/<id>.js`:
 `export const objects = {};` and then `objects.<name> = (data) => (font) => ({ group, update(local, length, t) {} })`.
 Compute each value from the time. Do not use `Math.random` or a clock. If two videos need it, move it to `scenes/objects.js`.
 
+### Objects of the board layout
+
+Copy the form of `content/scripts/tractordata-001.json`. `hud` holds two short texts for the top. There is no `pose`.
+
+| object | data | use it for |
+|---|---|---|
+| `counter` | `value`, `from`, `prefix`, `suffix`, `label` | one large number |
+| `title` | `lines: [{text, accent, strike}]` | a strong idea, or an old idea that you strike out |
+| `table` | `title`, `note`, `rows: [{name, value}]` | the facts of one thing |
+| `quote` | `text`, `by` | exact words with a source |
+| `path` | `nodes: [{text, note, accent}]` (2 to 4) | steps, cause and effect |
+| `dots` | `stages: [{value, note, accent}]`, values that grow | growth. It draws one dot for each thing, 20,000 maximum |
+| `cards` | `items: [{text, note}]` (2 to 4) | a list |
+| `search` | `query`, `results: [{text, note}]`, `verdict: {text, accent}` | a test, a search |
+| `bars` | `bars: [{name, value, label, accent}]` (2 to 4), `max` | values side by side |
+| `matrix` | `cols`, `rows` (2 names each), `cells: [{value, note, accent}]` (4) | a 2 x 2 choice |
+
+- Each object can have `tag` (a small title), `accent` and `source` (a line below the object). Give `source` for each number and quote.
+- `on` works as in the story layout. Each part with `on` also gets a short sound.
+- `change` has the same names. `shatter` adds a flash and a low sound. Use it two or three times only.
+- For a new object, add `objects.<name>` to `tools/threejs-render/scenes/board.js`.
+
 ## 4. Check the script and the frames
 
 ```
@@ -123,7 +159,8 @@ Compute each value from the time. Do not use `Math.random` or a clock. If two vi
 .venv/bin/python tools/timed_film.py content/scripts/<id>.json --stills
 ```
 
-The second command makes one frame of each shot: `work/<date>/<id> - sheet.png`. Look at it yourself.
+The second command makes the beat map: `work/<date>/<id> - sheet.png`. It has one frame of each shot, with its time and its words.
+Look at it yourself.
 Correct each of these before you show it:
 
 - An object is empty, cut off or behind the words.
@@ -134,7 +171,7 @@ For one moment, give the seconds: `--stills 2,10.5,25`.
 
 ## 5. Get the approval
 
-Show the user the script and the sheet. Ask for approval. Stop here until the user approves.
+Show the user the script and the beat map. Ask for approval. Stop here until the user approves.
 If the user asks for a change, make it and show the sheet again.
 
 ## 6. Make the video
@@ -143,12 +180,12 @@ If the user asks for a change, make it and show the sheet again.
 .venv/bin/python tools/timed_film.py content/scripts/<id>.json
 ```
 
-The result is `renders/<date>/<id> - story master.mp4`. The render needs Google Chrome.
+The result is `renders/<date>/<id> - <label>.mp4`. The render needs Google Chrome.
 
 ## 7. Check and report
 
 ```
-.venv/bin/python tools/grade.py "renders/<date>/<id> - story master.mp4" --grade <the grade the user picked>
+.venv/bin/python tools/grade.py "renders/<date>/<id> - <label>.mp4" --grade <the grade the user picked>
 ```
 
 Look at frames from the video, also in the middle of a change. Report the measured grade. Do not relabel it.

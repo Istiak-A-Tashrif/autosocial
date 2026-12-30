@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:Grotesk;src:url(fonts/SpaceGrotesk.woff2);font-weight:300 700}
+  @font-face{font-family:Inter;src:url(fonts/Inter.woff2);font-weight:100 900}
+  @font-face{font-family:Mono;src:url(fonts/JetBrainsMono.woff2);font-weight:100 800}
+  :root{--ink:#0b1117;--card:#141e2a;--line:#2b3c4f;--green:#00ff66;--blue:#2f9bff;--red:#ff4d5c;--gold:#ffd34d;--orange:#ff8a3d;--purple:#a98bff;--text:#f3f6fa;--muted:#a9b6c6;--a:var(--green)}
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:var(--text);font-family:Grotesk}
+  #back{position:absolute;inset:0;background:radial-gradient(110% 62% at 50% 36%,#1b2d42 0,#0d151e 60%,#070c11 100%)}
+  #dots,#stage,.shot{position:absolute;inset:0}
+  #hud{position:absolute;left:70px;right:70px;top:120px;display:flex;justify-content:space-between;font:500 27px Mono;letter-spacing:.1em;color:var(--muted)}
+  #bar{position:absolute;left:70px;right:70px;top:172px;height:5px;border-radius:3px;background:#ffffff1c}
+  #bar i{display:block;height:100%;border-radius:3px;background:var(--green)}
+  #stage{perspective:1800px}
+  .shot{top:215px;height:1175px;padding:0 70px;display:flex;flex-direction:column;justify-content:center}
+  #cap{position:absolute;left:60px;right:60px;top:1430px;height:190px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px 6px;font-weight:700;font-size:62px;line-height:1.25}
+  #cap span{padding:0 11px;border-radius:14px;white-space:nowrap}
+  #cap .now{color:var(--gold)}
+  #cap .key{background:var(--green);color:#04140a;box-shadow:0 0 34px #00ff6655}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0}
+  .tag{font:600 32px Mono;letter-spacing:.12em;color:var(--a);text-transform:uppercase;text-align:center;margin-bottom:38px}
+  .src{font:400 27px Mono;color:var(--muted);text-align:center;margin-top:44px}
+  .card{background:linear-gradient(160deg,#1a2837,var(--card));border:3px solid var(--line);border-radius:28px}
+  .big{font-weight:700;font-size:210px;line-height:1;letter-spacing:-.04em;text-align:center;color:var(--a);text-shadow:0 0 70px color-mix(in srgb,var(--a) 45%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .label{font-weight:500;font-size:54px;text-align:center;margin-top:26px}
+</style>
+<div id="back"></div><canvas id="dots" width="1080" height="1920"></canvas>
+<div id="stage"></div>
+<div id="hud"><span></span><span></span></div><div id="bar"><i></i></div><div id="cap"></div><div id="flash"></div>
+<script type="module">
+// Board layout: flat motion graphics, words at the bottom. Use: board.html?id=<id>.
+// The look comes from the engine 2dm-g1. The times and the renderer are the same as in the story layout.
+// Each frame is a function of the time only. Do not use a CSS transition, a timer or Math.random.
+import { objects, ease, soft, clamp, noise } from './scenes/board.js';
+const id = new URLSearchParams(location.search).get('id'), $ = (s) => document.querySelector(s);
+const film = await (await fetch(`film/${id}.json`)).json(), { groups, seconds, hud = ['', ''] } = film;
+await Promise.all(['700 60px Grotesk', '500 60px Grotesk', '400 40px Inter', '600 40px Mono'].map((f) => document.fonts.load(f)));
+document.querySelectorAll('#hud span').forEach((s, i) => { s.textContent = hud[i] ?? ''; });
+const shots = film.shots.map((s, i) => {
+  const el = document.createElement('section'), data = s.data;
+  el.className = 'shot';
+  el.style.setProperty('--a', `var(--${data.accent ?? 'green'})`);
+  $('#stage').append(el);
+  const update = objects[s.object](el, data, s.start);
+  if (data.source) el.insertAdjacentHTML('beforeend', `<div class="src">Source: ${data.source}</div>`);
+  return { ...s, el, update, end: film.shots[i + 1]?.start ?? seconds + 1 };
+});
+// How a shot comes, from 0 to 1. The names are the same as in the story layout.
+const COME = {
+  rise: (k) => `translateY(${(1 - k) * 170}px)`,
+  stream: (k) => `translateX(${(1 - k) * 380}px)`,
+  flip: (k) => `rotateY(${(1 - k) * -62}deg)`,
+  shatter: (k) => `scale(${1.5 - 0.5 * k})`,
+  none: () => '',
+};
+const field = $('#dots').getContext('2d');
+function back(t) {
+  field.clearRect(0, 0, 1080, 1920);
+  for (let y = 0; y < 36; y++) for (let x = 0; x < 20; x++) {
+    const n = noise(x + y * 20 + 1);
+    field.fillStyle = n > 0.97 ? '#00ff66' : '#f3f6fa';
+    field.globalAlpha = (n > 0.97 ? 0.5 : 0.1) * (0.65 + 0.35 * Math.sin(t * 1.4 + n * 40));
+    field.beginPath(); field.arc(27 + x * 54, (27 + y * 54 + t * 14) % 1944, n > 0.97 ? 4 : 2.4, 0, 7); field.fill();
+  }
+}
+window.__setFrame = (frame) => {
+  const t = frame / 30;
+  back(t);
+  let flash = 0;
+  for (const s of shots) {
+    const on = t >= s.start && t < s.end;
+    s.el.style.display = on ? 'flex' : 'none';
+    if (!on) continue;
+    // The first shot is complete from frame 0, because that frame is the cover.
+    const local = t - s.start + (s === shots[0] ? 1 : 0), k = soft(local / 0.45), leave = clamp((t - s.end + 0.14) / 0.14);
+    s.el.style.opacity = clamp(local / 0.16 + 0.15) * (1 - leave * 0.85);
+    // A slow push keeps the picture alive while the voice speaks.
+    s.el.style.transform = `${(COME[s.change] ?? COME.rise)(k)} scale(${0.975 + 0.045 * clamp(local / (s.end - s.start)) - leave * 0.05})`;
+    if (s.change === 'shatter') flash = 0.55 * (1 - ease(local / 0.35));
+    s.update(t);
+  }
+  $('#flash').style.opacity = flash;
+  $('#bar i').style.width = `${clamp(t / seconds) * 100}%`;
+  const g = groups[Math.max(0, groups.findLastIndex((x) => t >= x[0].start - 0.05))];
+  const current = g.findLastIndex((w) => t >= w.start - 0.05);
+  // The whole group has its place from the start, so the words do not jump.
+  $('#cap').innerHTML = g.map((w, i) => {
+    const a = ease((t - w.start + 0.05) / 0.16);
+    return `<span class="${w.key && a > 0 ? 'key' : i === current ? 'now' : ''}" style="opacity:${a};transform:translateY(${(1 - a) * 16}px)">${w.text}</span>`;
+  }).join('');
+};
+window.__setFrame(0);
+window.__ready = true;
+</script>
