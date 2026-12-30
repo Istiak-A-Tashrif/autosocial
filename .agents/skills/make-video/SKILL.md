@@ -138,7 +138,7 @@ Copy the form of `content/scripts/tractordata-001.json`. `hud` holds two short t
 |---|---|---|
 | `counter` | `value`, `from`, `prefix`, `suffix`, `label` | one large number |
 | `title` | `lines: [{text, accent, strike}]` | a strong idea, or an old idea that you strike out |
-| `table` | `title`, `note`, `rows: [{name, value}]` | the facts of one thing |
+| `table` | `title`, `note`, `rows: [{name, value, accent}]` | the facts of one thing |
 | `quote` | `text`, `by` | exact words with a source |
 | `path` | `nodes: [{text, note, accent}]` (2 to 4) | steps, cause and effect |
 | `dots` | `stages: [{value, note, accent}]`, values that grow | growth. It draws one dot for each thing, 20,000 maximum |

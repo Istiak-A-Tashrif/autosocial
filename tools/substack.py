@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read Substack posts that are free to all readers.
 
-Use: python tools/substack.py https://<publication>            # the newest posts
+Use: python tools/substack.py https://<publication>            # the newest 200 posts
      python tools/substack.py https://<publication>/p/<post>   # the text of one post, with its links
 
 It does not read a post behind a paywall. The text is a source for facts. Do not copy its words.
@@ -11,7 +11,7 @@ import json
 import re
 import subprocess
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 
 def get(url):
@@ -25,10 +25,18 @@ def main():
     url = urlsplit(sys.argv[1])
     site, post = f"https://{url.netloc}/api/v1", re.match(r"/p/([\w-]+)", url.path)
     if not post:
-        found = get(f"{site}/archive?sort=new&limit=25")
-        # Some publications put the list in "posts".
-        for p in found["posts"] if isinstance(found, dict) else found:
-            print(p["post_date"][:10], "free" if p["audience"] == "everyone" else "PAID", p["title"], p["canonical_url"], sep=" | ")
+        # Some publications use a cursor for the next page. Others use an offset.
+        more, seen = "", set()
+        while len(seen) < 200:
+            found = get(f"{site}/archive?sort=new&limit=25{more}")
+            posts = [p for p in (found["posts"] if isinstance(found, dict) else found) if p["id"] not in seen]
+            for p in posts:
+                seen.add(p["id"])
+                print(p["post_date"][:10], "free" if p["audience"] == "everyone" else "PAID", p["title"], p["canonical_url"], sep=" | ")
+            cursor = found.get("nextCursor") if isinstance(found, dict) else None
+            if not posts or (isinstance(found, dict) and not cursor):
+                break
+            more = f"&cursor={quote(cursor)}" if cursor else f"&offset={len(seen)}"
         return
     p = get(f"{site}/posts/{post[1]}")
     if p["audience"] != "everyone":

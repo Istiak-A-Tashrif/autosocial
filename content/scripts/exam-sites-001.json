@@ -1,0 +1,30 @@
+{
+ "about": "How one exam led to a network of study websites, for people who want to build a useful website. Draft.",
+ "label": "board master",
+ "layout": "board",
+ "voice": "am_michael",
+ "hud": ["THE EXAM SITES", "CRUSH EMPIRE"],
+ "sources": ["research/exam-sites-facts.md", "https://www.readventureradar.com/p/the-2myear-quiz-site-nobody-brags", "https://crushempire.com/", "https://www.accountingtoday.com/news/accountants-to-watch-bryce-welker", "https://www.comptia.org/en-us/blog/how-long-does-the-comptia-security-certification-last/", "https://www.dca.ca.gov/cba/applicants/cpa-evolution.shtml"],
+ "shots": [
+  {"object": "counter", "change": "shatter", "data": {"tag": "One exam led to", "value": 20, "from": 20, "suffix": "+", "label": "websites", "source": "crushempire.com"},
+   "lines": [{"text": "He passed one exam. It led to more than *20 websites.", "say": "He passed one exam. It led to more than twenty websites."}]},
+  {"object": "table", "change": "flip", "data": {"accent": "blue", "title": "CPA exam", "note": "for accountants in the US", "rows": [{"name": "Name", "value": "Bryce Welker", "on": "bryce"}, {"name": "Passed", "value": "4 of 4", "on": "four"}, {"name": "Attempt", "value": "first", "on": "first"}], "source": "Accounting Today, 2018"},
+   "lines": [{"text": "Bryce Welker took the CPA exam, to be an accountant.", "say": "Bryce Welker took the C P A exam, to be an accountant."}, "He passed all *four sections on his first try."]},
+  {"object": "path", "change": "rise", "data": {"nodes": [{"text": "Blog posts", "accent": "blue", "on": "blogged"}, {"text": "Readers", "accent": "gold", "on": "readers"}, {"text": "A study guide", "accent": "green", "on": "guide"}], "source": "crushempire.com"},
+   "lines": ["He blogged about how he *studied. Readers came.", "So he made a guide for other *students."]},
+  {"object": "cards", "change": "stream", "data": {"tag": "Then more exams", "accent": "gold", "items": [{"text": "Law", "on": "law"}, {"text": "Project management", "on": "project"}, {"text": "Real estate", "on": "real"}], "source": "crushempire.com"},
+   "lines": ["Then came *more exams. Law, project management, real estate, and others."]},
+  {"object": "path", "change": "flip", "data": {"accent": "gold", "nodes": [{"text": "You", "accent": "blue", "on": "you"}, {"text": "Required exam", "note": "the tollbooth", "accent": "red", "on": "tollbooth"}, {"text": "The job", "accent": "green", "on": "pass"}], "source": "Venture Radar, its opinion"},
+   "lines": ["Why does it work? You want a job that needs an exam.", "The newsletter Venture Radar calls such an exam a *tollbooth.", "You must *pass it to go on."]},
+  {"object": "counter", "change": "rise", "data": {"tag": "CompTIA Security+", "accent": "orange", "value": 3, "suffix": " years", "label": "then it expires", "on": "three", "source": "comptia.org"},
+   "lines": [{"text": "And some certificates *expire. Security+ lasts three years.", "say": "And some certificates expire. Security Plus lasts three years."}, "After that, you renew it or *lose it."]},
+  {"object": "title", "change": "shatter", "data": {"tag": "The risk", "accent": "red", "lines": [{"text": "OLD CPA EXAM", "strike": true, "on": "change"}, {"text": "JANUARY 2024", "accent": "gold", "on": "january"}, {"text": "NEW VERSION", "accent": "green", "on": "got"}], "source": "California Board of Accountancy"},
+   "lines": [{"text": "But exams *change. In January 2024, the CPA exam got a new version.", "say": "But exams change. In January twenty twenty four, the C P A exam got a new version."}]},
+  {"object": "table", "change": "flip", "data": {"accent": "red", "title": "CPA exam sections", "note": "since January 2024", "rows": [{"name": "AUD", "value": "core", "accent": "green", "on": "three"}, {"name": "FAR", "value": "core", "accent": "green", "on": "sections"}, {"name": "REG", "value": "core", "accent": "green", "on": "core"}, {"name": "BEC", "value": "gone", "on": "bec"}], "source": "California Board of Accountancy"},
+   "lines": ["Three sections are now the core.", {"text": "The old one called BEC is *gone.", "say": "The old one called B E C is gone."}, "So an old study page can be *wrong."]},
+  {"object": "cards", "change": "stream", "data": {"tag": "What to look for", "accent": "blue", "items": [{"text": "Required", "note": "People must pass it", "on": "required"}, {"text": "Renewed", "note": "People come back", "on": "renewed"}, {"text": "Weak guides", "note": "Old or hard to read", "on": "weak"}], "source": "Venture Radar, its opinion"},
+   "lines": ["Venture Radar looks for *three things.", "The exam is required. It is renewed. And it has weak guides today."]},
+  {"object": "title", "change": "shatter", "data": {"lines": [{"text": "SOLVE IT", "on": "solved"}, {"text": "WRITE IT DOWN", "accent": "green", "on": "wrote"}]},
+   "lines": ["He *solved his own problem. Then he wrote it down for others.", "What did you learn the *hard way?"]}
+ ]
+}
