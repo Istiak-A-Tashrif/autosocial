@@ -146,11 +146,13 @@ Copy the form of `content/scripts/tractordata-001.json`. `hud` holds two short t
 | `search` | `query`, `results: [{text, note}]`, `verdict: {text, accent}` | a test, a search |
 | `bars` | `bars: [{name, value, label, accent}]` (2 to 4), `max` | values side by side |
 | `matrix` | `cols`, `rows` (2 names each), `cells: [{value, note, accent}]` (4) | a 2 x 2 choice |
+| `tollbooth` (3D) | `you`, `gate`, `pass`: `{text, on}` | a rule or a test that a person must pass. The arm opens on the word of `pass` |
 
 - Each object can have `tag` (a small title), `accent` and `source` (a line below the object). Give `source` for each number and quote.
 - `on` works as in the story layout. Each part with `on` also gets a short sound.
 - `change` has the same names. `shatter` adds a flash and a low sound. Use it two or three times only.
 - For a new object, add `objects.<name>` to `tools/threejs-render/scenes/board.js`.
+  A 3D object goes in `scenes/board3d.js`. Use one or two 3D objects in a video, at the key moments.
 
 ## 4. Check the script and the frames
 

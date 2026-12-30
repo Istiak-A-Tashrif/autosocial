@@ -28,6 +28,7 @@
 <div id="back"></div><canvas id="dots" width="1080" height="1920"></canvas>
 <div id="stage"></div>
 <div id="hud"><span></span><span></span></div><div id="bar"><i></i></div><div id="cap"></div><div id="flash"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 // Board layout: flat motion graphics, words at the bottom. Use: board.html?id=<id>.
 // The look comes from the engine 2dm-g1. The times and the renderer are the same as in the story layout.
@@ -36,6 +37,7 @@ import { objects, ease, soft, clamp, noise } from './scenes/board.js';
 const id = new URLSearchParams(location.search).get('id'), $ = (s) => document.querySelector(s);
 const film = await (await fetch(`film/${id}.json`)).json(), { groups, seconds, hud = ['', ''] } = film;
 await Promise.all(['700 60px Grotesk', '500 60px Grotesk', '400 40px Inter', '600 40px Mono'].map((f) => document.fonts.load(f)));
+if (film.shots.some((s) => !objects[s.object])) await import('./scenes/board3d.js');
 document.querySelectorAll('#hud span').forEach((s, i) => { s.textContent = hud[i] ?? ''; });
 const shots = film.shots.map((s, i) => {
   const el = document.createElement('section'), data = s.data;

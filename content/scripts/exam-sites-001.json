@@ -14,7 +14,7 @@
    "lines": ["He blogged about how he *studied. Readers came.", "So he made a guide for other *students."]},
   {"object": "cards", "change": "stream", "data": {"tag": "Then more exams", "accent": "gold", "items": [{"text": "Law", "on": "law"}, {"text": "Project management", "on": "project"}, {"text": "Real estate", "on": "real"}], "source": "crushempire.com"},
    "lines": ["Then came *more exams. Law, project management, real estate, and others."]},
-  {"object": "path", "change": "flip", "data": {"accent": "gold", "nodes": [{"text": "You", "accent": "blue", "on": "you"}, {"text": "Required exam", "note": "the tollbooth", "accent": "red", "on": "tollbooth"}, {"text": "The job", "accent": "green", "on": "pass"}], "source": "Venture Radar, its opinion"},
+  {"object": "tollbooth", "change": "rise", "data": {"you": {"text": "YOU", "on": "you"}, "gate": {"text": "REQUIRED EXAM", "on": "tollbooth"}, "pass": {"text": "THE JOB", "on": "pass"}, "source": "Venture Radar, its opinion"},
    "lines": ["Why does it work? You want a job that needs an exam.", "The newsletter Venture Radar calls such an exam a *tollbooth.", "You must *pass it to go on."]},
   {"object": "counter", "change": "rise", "data": {"tag": "CompTIA Security+", "accent": "orange", "value": 3, "suffix": " years", "label": "then it expires", "on": "three", "source": "comptia.org"},
    "lines": [{"text": "And some certificates *expire. Security+ lasts three years.", "say": "And some certificates expire. Security Plus lasts three years."}, "After that, you renew it or *lose it."]},
